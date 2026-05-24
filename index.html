@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>$JUSTLIVE | Why So Serious? Just Live.</title>
+    <link rel="icon" type="image/png" href="images/just.jpg">
+    <link rel="apple-touch-icon" href="images/just.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--primary)',
+                        secondary: 'var(--secondary)',
+                        accent: 'var(--accent)',
+                        dark: 'var(--dark)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <!-- Swiper CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --primary: #F97316;
+            --secondary: #10B981;
+            --accent: #DC2626;
+            --dark: #08090C;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-meme {
+            font-family: 'Bungee', cursive;
+        }
+
+        /* Core Animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(2deg);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(249, 115, 22, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(249, 115, 22, 0.6);
+            }
+        }
+
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        .bg-meme-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Lightbox logic */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Nav Link Effects */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .bg-dark {
+            background-color: var(--dark) !important;
+        }
+
+        [data-typewriter] {
+            white-space: pre-wrap;
+            display: inline-block;
+            min-height: 1.5em;
+        }
+
+        /* Blood Flow and Dripping Animations */
+        @keyframes blood-flow {
+            0% {
+                transform: scaleY(0.9) skewX(-0.5deg);
+            }
+            50% {
+                transform: scaleY(1.08) skewX(0.5deg);
+            }
+            100% {
+                transform: scaleY(0.9) skewX(-0.5deg);
+            }
+        }
+
+        .blood-flow-anim {
+            transform-origin: top center;
+            animation: blood-flow 10s ease-in-out infinite;
+        }
+
+        .blood-drop {
+            position: absolute;
+            top: 15px;
+            width: 3px;
+            height: 20px;
+            background-color: var(--accent);
+            border-radius: 3px 3px 6px 6px;
+            transform-origin: top center;
+            opacity: 0;
+            pointer-events: none;
+            animation: drip-fall 7s cubic-bezier(0.4, 0.2, 0.7, 0.3) infinite;
+        }
+
+        @keyframes drip-fall {
+            0% {
+                transform: translateY(0) scaleY(0.1);
+                opacity: 0;
+            }
+            3% {
+                opacity: 1;
+                transform: translateY(0) scaleY(0.4);
+            }
+            12% {
+                transform: translateY(4px) scaleY(1.8) scaleX(0.8);
+                opacity: 1;
+            }
+            16% {
+                transform: translateY(12px) scaleY(3.5) scaleX(0.6);
+                opacity: 1;
+            }
+            24% {
+                transform: translateY(45px) scaleY(2.2) scaleX(0.8);
+                opacity: 1;
+            }
+            38% {
+                transform: translateY(220px) scaleY(1.0) scaleX(1.0);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(220px) scaleY(1.0) scaleX(1.0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="selection:bg-primary selection:text-white overflow-x-hidden relative min-h-screen w-full">
+
+    <!-- Preloader -->
+    <div id="preloader"
+        class="fixed inset-0 bg-dark z-[100] flex flex-col items-center justify-center transition-all duration-1000 ease-in-out">
+        <div class="relative flex items-center justify-center mb-8">
+            <!-- Elegant SVG Ring -->
+            <svg class="w-48 h-48 animate-[spin_4s_linear_infinite]" viewBox="0 0 100 100">
+                <circle class="text-white/5" stroke-width="2" stroke="currentColor" fill="transparent" r="45" cx="50" cy="50" />
+                <circle class="text-primary transition-all duration-500 ease-out" stroke-width="2" 
+                    stroke-dasharray="283" stroke-dashoffset="70" stroke-linecap="round" stroke="currentColor" 
+                    fill="transparent" r="45" cx="50" cy="50" />
+            </svg>
+            <img src="images/just.jpg" alt="Loading"
+                class="absolute w-32 h-32 rounded-full border-2 border-white/10 shadow-[0_0_50px_rgba(249,115,22,0.3)]">
+        </div>
+        <div class="overflow-hidden">
+            <h2 id="preloader-text"
+                class="text-sm sm:text-base font-bold text-white tracking-[0.5em] uppercase text-center px-4 opacity-0 transform translate-y-4">
+                Embracing the Chaos...</h2>
+        </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full z-50 p-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass rounded-3xl px-6 py-4">
+            <div class="flex items-center gap-3">
+                <img src="images/just.jpg" alt="$JUSTLIVE Logo"
+                    class="w-12 h-12 rounded-full border-2 border-primary shadow-[0_0_15px_rgba(249,115,22,0.5)]">
+                <span class="text-2xl font-meme tracking-tighter hidden md:block uppercase">$JUSTLIVE</span>
+            </div>
+            <div class="hidden lg:flex gap-6 font-bold uppercase text-xs tracking-widest">
+                <a href="#about" class="nav-link text-white hover:text-primary transition-colors">Philosophy</a>
+                <a href="#chart" class="nav-link text-white hover:text-primary transition-colors">Ticker</a>
+                <a href="#mechanics" class="nav-link text-white hover:text-primary transition-colors">Manifesto</a>
+                <a href="#buy" class="nav-link text-white hover:text-primary transition-colors">Buy</a>
+                <a href="#roadmap" class="nav-link text-white hover:text-primary transition-colors">The Path</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://pump.fun/coin/6QfYnTCeVvFjM6hkeivEsxhyTYmg4a8YLsEnTiRHpump" target="_blank"
+                    class="bg-meme-gradient px-6 py-2 rounded-full font-meme text-sm hover:scale-105 transition-transform shadow-xl hidden sm:block">
+                    BUY $JUSTLIVE
+                </a>
+                <!-- Hamburger Button -->
+                <button id="mobile-menu-btn"
+                    class="lg:hidden text-white hover:text-primary focus:outline-none p-2 rounded-lg bg-white/10 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-black/95 z-[100] hidden flex-col items-center justify-center gap-8 backdrop-blur-xl transition-opacity opacity-0">
+        <button id="mobile-menu-close"
+            class="absolute top-8 right-8 text-white hover:text-primary bg-white/10 p-3 rounded-full transition-all hover:scale-110">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <a href="#about"
+            class="mobile-nav-link text-3xl font-meme text-white hover:text-primary transition-colors uppercase">Philosophy</a>
+        <a href="#chart"
+            class="mobile-nav-link text-3xl font-meme text-white hover:text-primary transition-colors uppercase">Ticker</a>
+        <a href="#mechanics"
+            class="mobile-nav-link text-3xl font-meme text-white hover:text-primary transition-colors uppercase">Manifesto</a>
+        <a href="#buy"
+            class="mobile-nav-link text-3xl font-meme text-white hover:text-primary transition-colors uppercase">Buy</a>
+        <a href="#roadmap"
+            class="mobile-nav-link text-3xl font-meme text-white hover:text-primary transition-colors uppercase">The Path</a>
+        <a href="https://pump.fun/coin/6QfYnTCeVvFjM6hkeivEsxhyTYmg4a8YLsEnTiRHpump" target="_blank"
+            class="bg-meme-gradient px-8 py-4 rounded-full font-meme text-xl shadow-xl mt-4 text-center hover:scale-105 transition-transform">
+            BUY $JUSTLIVE
+        </a>
+    </div>
+
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-40">
+        <!-- Background Image layer -->
+        <div class="absolute inset-0 z-0 opacity-25">
+            <img src="images/new.jpg" class="w-full h-full object-cover blur-[1px] scale-105" alt="">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark via-transparent to-dark"></div>
+        </div>
+        <!-- Dark Joker-themed background glows -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,_rgba(249,115,22,0.08),_transparent_50%)]"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_60%,_rgba(220,38,38,0.06),_transparent_50%)]"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(249,115,22,0.05),_transparent_40%)]"></div>
+        </div>
+
+        <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center z-10">
+            <div class="text-center lg:text-left">
+                <div
+                    class="inline-block bg-white/10 px-4 py-1 rounded-full text-primary font-bold text-sm mb-6 border border-primary/30 uppercase tracking-[0.2em]">
+                    ☁️ WHY SO SERIOUS?
+                </div>
+                <h1 class="text-6xl md:text-8xl lg:text-9xl font-meme leading-none mb-6 break-words"
+                    style="word-break: break-word;">
+                    $<span class="text-primary">JUST</span><br><span class="text-accent">LIVE</span>
+                </h1>
+                <p
+                    class="text-lg md:text-xl font-medium text-gray-300 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed shadow-sm drop-shadow-md text-center lg:text-left">
+                    <span class="block mb-4 text-white font-bold text-2xl md:text-3xl tracking-tight">Stop carrying every thought like it's a burden. <span class="text-primary">$JUSTLIVE</span> is here.</span>
+                    <span class="opacity-90 block mb-4 border-l-4 border-primary pl-4 py-1 text-left italic">You're not here forever, stop carrying every thought like it's a burden meant to break you. Just live, fully, honestly, in the chaos and the calm. The only moment that ever truly exists is the one you're ignoring right now.</span>
+                    Welcome to the conviction play.
+                </p>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                    <a href="https://pump.fun/coin/6QfYnTCeVvFjM6hkeivEsxhyTYmg4a8YLsEnTiRHpump" target="_blank">
+                        <button
+                            class="bg-primary text-white px-10 py-5 rounded-2xl font-meme text-xl hover:bg-white hover:text-black transition-all transform hover:-rotate-1 pulse-glow">GET
+                            $JUSTLIVE</button>
+                    </a>
+                    <button onclick="document.getElementById('chart').scrollIntoView({behavior: 'smooth'})"
+                        class="glass px-10 py-5 rounded-2xl font-meme text-xl hover:bg-white/10 transition-all transform hover:rotate-1">VIEW
+                        TICKER</button>
+                </div>
+                <div class="mt-8 flex flex-col items-center lg:items-start group max-w-full">
+                    <p class="text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest text-shadow">The Path of Conviction (Click to Copy)</p>
+                    <pre class="bg-black/50 p-3 md:p-4 rounded-xl text-primary font-bold border border-primary/30 break-all whitespace-pre-wrap text-[0.65rem] md:text-base text-center select-all cursor-pointer hover:bg-primary hover:text-black transition-colors w-full"
+                        onclick="navigator.clipboard.writeText('6QfYnTCeVvFjM6hkeivEsxhyTYmg4a8YLsEnTiRHpump'); alert('Contract Address Copied!');">6QfYnTCeVvFjM6hkeivEsxhyTYmg4a8YLsEnTiRHpump</pre>
+                </div>
+            </div>
+            <div class="relative mt-12 lg:mt-0">
+                <div
+                    class="relative w-full aspect-square rotate-3 float overflow-hidden flex items-center justify-center filter drop-shadow-[0_0_40px_rgba(249,115,22,0.4)] bg-black/20 rounded-[4rem]">
+                    <img src="images/meme1.png" alt="$JUSTLIVE Hero"
+                        class="object-cover w-full h-full rounded-[4rem] border-8 border-white/10">
+                </div>
+                <div
+                    class="absolute -top-10 right-0 sm:-right-10 bg-primary text-white px-4 py-3 sm:px-6 sm:py-4 rounded-3xl font-meme -rotate-12 shadow-2xl text-xl sm:text-2xl z-20 border-2 border-accent">
+                    JUST LIVE</div>
+                <div
+                    class="absolute -bottom-6 left-0 sm:-left-6 bg-secondary text-black px-4 py-3 sm:px-6 sm:py-4 rounded-3xl font-meme rotate-6 shadow-2xl text-lg sm:text-xl z-20">
+                    CHAOS & CALM ☁️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT / LORE -->
+    <section id="about" class="py-24 bg-dark text-white relative overflow-hidden">
+        <!-- Dripping Blood Divider -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0] z-20 pointer-events-none">
+            <svg class="relative block w-full h-[25px] md:h-[40px] blood-flow-anim" viewBox="0 0 1200 120" preserveAspectRatio="none" style="fill: var(--accent);">
+                <path d="M0,0 L1200,0 L1200,30 C1170,35 1160,15 1140,20 C1120,25 1110,90 1095,95 C1080,100 1070,45 1050,40 C1030,35 1020,70 1005,75 C990,80 980,25 960,30 C930,35 920,110 905,115 C890,120 880,40 860,35 C840,30 830,75 815,80 C800,85 790,20 770,25 C740,30 730,95 715,100 C700,105 690,35 670,30 C650,25 640,65 625,70 C610,75 600,15 580,20 C550,25 540,105 525,110 C510,115 500,45 480,40 C460,35 450,75 435,80 C420,85 410,25 390,30 C360,35 350,90 335,95 C320,100 310,40 290,35 C270,30 260,60 245,65 C230,70 220,10 200,15 C170,20 160,85 145,90 C130,95 120,35 100,30 C80,25 70,55 55,60 C40,65 30,5 0,10 Z"></path>
+            </svg>
+            <span class="blood-drop" style="left: 12%; animation-delay: 0.5s;"></span>
+            <span class="blood-drop" style="left: 28%; animation-delay: 3.2s;"></span>
+            <span class="blood-drop" style="left: 44%; animation-delay: 1.7s;"></span>
+            <span class="blood-drop" style="left: 63%; animation-delay: 5.1s;"></span>
+            <span class="blood-drop" style="left: 78%; animation-delay: 2.3s;"></span>
+            <span class="blood-drop" style="left: 91%; animation-delay: 4.0s;"></span>
+        </div>
+        <div class="container mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8 text-center md:text-left">
+                <h2 class="text-4xl sm:text-5xl md:text-7xl font-meme leading-tight break-words">LOST IN THE<br
+                        class="md:hidden"> <span class="text-primary">CHAOS & CALM?</span></h2>
+                <p class="text-xl font-medium opacity-80 leading-relaxed">
+                    You've found $JUSTLIVE. It’s the type of gem that rewards the ones who spot conviction early before the crowd catches on. We aren't here to overthink; we're here to live fully and ride the wave of belief.
+                    <br><br>
+                    While the rest of the market is panicking and carrying every dip like a permanent burden, we just live. Strong narrative, active believers, and serious potential. Sometimes the loudest gems start from the quietest entries.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass p-6 rounded-3xl text-center border-2 border-primary/30 text-white hover:border-primary transition-colors">
+                        <div class="text-4xl mb-2">☁️</div>
+                        <div class="font-meme">CALM</div>
+                    </div>
+                    <div class="glass p-6 rounded-3xl text-center border-2 border-accent/30 text-white hover:border-accent transition-colors">
+                        <div class="text-4xl mb-2">🔥</div>
+                        <div class="font-meme">CHAOS</div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="flex flex-col sm:flex-row gap-8 sm:gap-4 py-8 px-4 justify-center items-center">
+                    <div
+                        class="w-full sm:min-w-[280px] sm:max-w-xs bg-black text-white p-8 rounded-[2rem] sm:-rotate-2 border border-white/10 shadow-2xl relative overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div class="text-4xl mb-4 text-primary">🍊</div>
+                        <h4 class="font-meme text-xl mb-2 text-primary">HOBBES VIBES</h4>
+                        <p class="text-sm opacity-70 relative z-10 transition-colors group-hover:text-white">Just live, fully, honestly, in the chaos and the calm. The only moment that exists is now.
+                        </p>
+                    </div>
+                    <div
+                        class="w-full sm:min-w-[280px] sm:max-w-xs bg-primary text-white p-8 rounded-[2rem] sm:rotate-3 shadow-2xl relative overflow-hidden group hover:scale-105 transition-transform">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-tl from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div class="text-4xl mb-4 relative z-10">💪</div>
+                        <h4 class="font-meme text-xl mb-2 relative z-10 text-white">CONVICTION</h4>
+                        <p class="text-sm font-medium relative z-10">Active believers and serious potential. We spot conviction early before the crowd catches on.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. LIVE CHART & STAT SHAPES -->
+    <section id="chart" class="py-24 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-8xl font-meme mb-4">THE TICKER</h2>
+                <p class="text-xl font-bold opacity-90 uppercase tracking-widest text-primary">Spot the conviction early before the crowd catches on
+                </p>
+            </div>
+            <div class="grid lg:grid-cols-4 gap-6 mb-12">
+                <div class="glass p-8 rounded-3xl border-b-4 border-primary hover:scale-105 transition-transform">
+                    <p class="text-xs uppercase tracking-tighter opacity-50 mb-2">Market Cap</p>
+                    <h3 id="stat-mcap" class="text-3xl font-meme text-primary">Loading...</h3>
+                </div>
+                <div class="glass p-8 rounded-3xl border-b-4 border-accent hover:scale-105 transition-transform">
+                    <p class="text-xs uppercase tracking-tighter opacity-50 mb-2">Price (USD)</p>
+                    <h3 id="stat-price" class="text-2xl font-meme text-accent">Loading...</h3>
+                </div>
+                <div class="glass p-8 rounded-3xl border-b-4 border-primary hover:scale-105 transition-transform">
+                    <p class="text-xs uppercase tracking-tighter opacity-50 mb-2">Liquidity</p>
+                    <h3 id="stat-liquidity" class="text-2xl font-meme text-primary">Loading...</h3>
+                </div>
+                <div class="glass p-8 rounded-3xl border-b-4 border-accent hover:scale-105 transition-transform">
+                    <p class="text-xs uppercase tracking-tighter opacity-50 mb-2">24h Volume</p>
+                    <h3 id="stat-volume" class="text-2xl font-meme text-accent">Loading...</h3>
+                </div>
+            </div>
+
+            <div class="glass rounded-[3rem] p-4 h-[600px] overflow-hidden border-2 border-white/10 shadow-2xl">
+                <iframe
+                    src="https://dexscreener.com/solana/6QfYnTCeVvFjM6hkeivEsxhyTYmg4a8YLsEnTiRHpump?embed=1&theme=dark"
+                    class="w-full h-full rounded-[2rem]" frameborder="0">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TOKEN / MECHANICS -->
+    <section id="mechanics" class="py-24 bg-dark text-white border-t border-b border-white/5 relative overflow-hidden">
+        <!-- Dripping Blood Divider -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0] z-20 pointer-events-none">
+            <svg class="relative block w-full h-[25px] md:h-[40px] blood-flow-anim" viewBox="0 0 1200 120" preserveAspectRatio="none" style="fill: var(--accent);">
+                <path d="M0,0 L1200,0 L1200,30 C1170,35 1160,15 1140,20 C1120,25 1110,90 1095,95 C1080,100 1070,45 1050,40 C1030,35 1020,70 1005,75 C990,80 980,25 960,30 C930,35 920,110 905,115 C890,120 880,40 860,35 C840,30 830,75 815,80 C800,85 790,20 770,25 C740,30 730,95 715,100 C700,105 690,35 670,30 C650,25 640,65 625,70 C610,75 600,15 580,20 C550,25 540,105 525,110 C510,115 500,45 480,40 C460,35 450,75 435,80 C420,85 410,25 390,30 C360,35 350,90 335,95 C320,100 310,40 290,35 C270,30 260,60 245,65 C230,70 220,10 200,15 C170,20 160,85 145,90 C130,95 120,35 100,30 C80,25 70,55 55,60 C40,65 30,5 0,10 Z"></path>
+            </svg>
+            <span class="blood-drop" style="left: 12%; animation-delay: 0.5s;"></span>
+            <span class="blood-drop" style="left: 28%; animation-delay: 3.2s;"></span>
+            <span class="blood-drop" style="left: 44%; animation-delay: 1.7s;"></span>
+            <span class="blood-drop" style="left: 63%; animation-delay: 5.1s;"></span>
+            <span class="blood-drop" style="left: 78%; animation-delay: 2.3s;"></span>
+            <span class="blood-drop" style="left: 91%; animation-delay: 4.0s;"></span>
+        </div>
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-8xl font-meme mb-4">THE MANIFESTO</h2>
+                <p class="text-xl font-bold opacity-90 uppercase tracking-widest">Stop carrying thoughts like burdens. Just live.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div
+                    class="glass bg-black/60 p-8 rounded-3xl backdrop-blur-md border-[1px] border-white/20 hover:border-primary hover:bg-black/80 hover:shadow-[0_0_30px_rgba(249,115,22,0.4)] transition-colors transition-shadow duration-300 text-center group">
+                    <div class="transform transition-transform duration-300 group-hover:-translate-y-2">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🧘</div>
+                        <h4 class="font-meme text-xl mb-2 text-primary">BE PRESENT</h4>
+                        <p class="text-sm opacity-90">The only moment that ever exists is the one you’re ignoring. Live here, now.</p>
+                    </div>
+                </div>
+                <div
+                    class="glass bg-black/60 p-8 rounded-3xl backdrop-blur-md border-[1px] border-white/20 hover:border-accent hover:bg-black/80 hover:shadow-[0_0_30px_rgba(220,38,38,0.4)] transition-colors transition-shadow duration-300 text-center group">
+                    <div class="transform transition-transform duration-300 group-hover:-translate-y-2">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🦁</div>
+                        <h4 class="font-meme text-xl mb-2 text-accent">SPOT CONVICTION</h4>
+                        <p class="text-sm opacity-90">Rewards the ones who spot conviction early before the crowd catches on.</p>
+                    </div>
+                </div>
+                <div
+                    class="glass bg-black/60 p-8 rounded-3xl backdrop-blur-md border-[1px] border-white/20 hover:border-primary hover:bg-black/80 hover:shadow-[0_0_30px_rgba(249,115,22,0.4)] transition-colors transition-shadow duration-300 text-center group">
+                    <div class="transform transition-transform duration-300 group-hover:-translate-y-2">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🤝</div>
+                        <h4 class="font-meme text-xl mb-2 text-primary">ACTIVE BELIEVERS</h4>
+                        <p class="text-sm opacity-90">Strong narrative, active believers, and serious potential. The loudest start quiet.</p>
+                    </div>
+                </div>
+                <div
+                    class="glass bg-black/60 p-8 rounded-3xl backdrop-blur-md border-[1px] border-white/20 hover:border-accent hover:bg-black/80 hover:shadow-[0_0_30px_rgba(220,38,38,0.4)] transition-colors transition-shadow duration-300 text-center group">
+                    <div class="transform transition-transform duration-300 group-hover:-translate-y-2">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🌪️</div>
+                        <h4 class="font-meme text-xl mb-2 text-accent">EMBRACE CHAOS</h4>
+                        <p class="text-sm opacity-90">You’re not here forever, stop carrying every thought like it’s a breaking burden.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SHOWCASE (PREMIUM CAROUSEL) -->
+    <section class="py-32 bg-dark relative overflow-hidden" id="gallery">
+        <!-- Dynamic Background Layer -->
+        <div class="absolute inset-0 opacity-20 z-0">
+            <img src="images/dark.jpg" class="w-full h-full object-cover blur-sm scale-110" alt="">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark via-transparent to-dark"></div>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-24">
+                <div class="inline-block px-4 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4">
+                    Visual Archive
+                </div>
+                <h2 class="text-5xl md:text-7xl font-meme text-white tracking-widest uppercase mb-6">
+                    <span class="text-accent">$JUSTLIVE</span> GALLERY
+                </h2>
+                <div class="relative w-48 h-3 mx-auto mt-2 overflow-hidden leading-[0]">
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 20" preserveAspectRatio="none" style="fill: var(--accent);">
+            <path d="M0,0 L200,0 L200,4 C190,5 185,2 180,3 C175,4 170,12 165,13 C160,14 155,5 150,4 C145,3 140,8 135,9 C130,10 125,2 120,3 C115,4 110,15 105,16 C100,17 95,5 90,4 C85,3 80,9 75,10 C70,11 65,2 60,3 C55,4 50,7 45,8 C40,9 35,2 30,3 C25,4 20,11 15,12 C10,13 5,2 0,3 Z"></path>
+        </svg>
+    </div>
+            </div>
+        </div>
+
+        <!-- Standardized Showcase Slider -->
+        <div class="showcase-outer w-full overflow-hidden pb-32">
+            <div class="swiper showcase-swiper relative">
+                <div class="swiper-wrapper items-center">
+                <!-- Card 1 -->
+                <div class="swiper-slide w-[85vw] md:w-[600px]">
+                    <div class="showcase-card relative h-[400px] md:h-[550px] rounded-[3rem] overflow-hidden group border border-white/10 glass transition-all duration-700">
+                        <img src="images/meme1.png" class="absolute inset-0 w-full h-full object-cover transition-all duration-1000 group-hover:scale-110" alt="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-8 md:p-12 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h4 class="text-3xl font-meme text-white mb-2 uppercase">Enjoy the Chaos</h4>
+                            <p class="text-primary font-bold tracking-widest text-sm uppercase mb-4">ACTIVE BELIEF</p>
+                            <div class="h-0.5 w-0 group-hover:w-32 bg-primary transition-all duration-700"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="swiper-slide w-[85vw] md:w-[600px]">
+                    <div class="showcase-card relative h-[400px] md:h-[550px] rounded-[3rem] overflow-hidden group border border-white/10 glass transition-all duration-700">
+                        <img src="images/meme2.png" class="absolute inset-0 w-full h-full object-cover transition-all duration-1000 group-hover:scale-110" alt="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-8 md:p-12 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h4 class="text-3xl font-meme text-white mb-2 uppercase">Why So Serious?</h4>
+                            <p class="text-accent font-bold tracking-widest text-sm uppercase mb-4">CALM IN STORM</p>
+                            <div class="h-0.5 w-0 group-hover:w-32 bg-accent transition-all duration-700"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="swiper-slide w-[85vw] md:w-[600px]">
+                    <div class="showcase-card relative h-[400px] md:h-[550px] rounded-[3rem] overflow-hidden group border border-white/10 glass transition-all duration-700">
+                        <img src="images/meme3.png" class="absolute inset-0 w-full h-full object-cover transition-all duration-1000 group-hover:scale-110" alt="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-8 md:p-12 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h4 class="text-3xl font-meme text-white mb-2 uppercase">Spot the Gem</h4>
+                            <p class="text-primary font-bold tracking-widest text-sm uppercase mb-4">SILENT ENTRIES</p>
+                            <div class="h-0.5 w-0 group-hover:w-32 bg-primary transition-all duration-700"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Custom Controls Wrapped in Container -->
+        <div class="container mx-auto px-4 -mt-12 mb-12 relative z-20">
+            <div class="flex items-center justify-center gap-12">
+                <div class="showcase-prev w-16 h-16 rounded-full border border-white/20 flex items-center justify-center cursor-pointer transition-all hover:bg-primary hover:text-white hover:border-transparent group">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 transition-transform group-hover:-translate-x-1">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                    </svg>
+                </div>
+                <div class="showcase-pagination !w-auto bottom-auto relative"></div>
+                <div class="showcase-next w-16 h-16 rounded-full border border-white/20 flex items-center justify-center cursor-pointer transition-all hover:bg-primary hover:text-white hover:border-transparent group">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 transition-transform group-hover:translate-x-1">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+            .showcase-swiper {
+                overflow: visible !important;
+            }
+            .showcase-card {
+                transform: scale(0.85);
+                opacity: 0.3;
+                transition: all 0.7s cubic-bezier(0.2, 1, 0.3, 1);
+            }
+            .swiper-slide-active .showcase-card {
+                transform: scale(1);
+                opacity: 1;
+                filter: none;
+                box-shadow: 0 0 50px rgba(249, 115, 22, 0.2);
+            }
+            .showcase-pagination .swiper-pagination-bullet {
+                background: white !important;
+                opacity: 0.2;
+                width: 10px;
+                height: 10px;
+                margin: 0 12px !important;
+                transition: all 0.4s ease;
+            }
+            .showcase-pagination .swiper-pagination-bullet-active {
+                opacity: 1;
+                background: var(--primary) !important;
+                width: 45px;
+                border-radius: 5px;
+                box-shadow: 0 0 20px var(--primary);
+            }
+        </style>
+    </section>
+
+    <!-- 6. ROADMAP -->
+    <section id="roadmap" class="py-24 bg-dark relative overflow-hidden">
+        <!-- Dripping Blood Divider -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0] z-20 pointer-events-none">
+            <svg class="relative block w-full h-[25px] md:h-[40px] blood-flow-anim" viewBox="0 0 1200 120" preserveAspectRatio="none" style="fill: var(--accent);">
+                <path d="M0,0 L1200,0 L1200,30 C1170,35 1160,15 1140,20 C1120,25 1110,90 1095,95 C1080,100 1070,45 1050,40 C1030,35 1020,70 1005,75 C990,80 980,25 960,30 C930,35 920,110 905,115 C890,120 880,40 860,35 C840,30 830,75 815,80 C800,85 790,20 770,25 C740,30 730,95 715,100 C700,105 690,35 670,30 C650,25 640,65 625,70 C610,75 600,15 580,20 C550,25 540,105 525,110 C510,115 500,45 480,40 C460,35 450,75 435,80 C420,85 410,25 390,30 C360,35 350,90 335,95 C320,100 310,40 290,35 C270,30 260,60 245,65 C230,70 220,10 200,15 C170,20 160,85 145,90 C130,95 120,35 100,30 C80,25 70,55 55,60 C40,65 30,5 0,10 Z"></path>
+            </svg>
+            <span class="blood-drop" style="left: 12%; animation-delay: 0.5s;"></span>
+            <span class="blood-drop" style="left: 28%; animation-delay: 3.2s;"></span>
+            <span class="blood-drop" style="left: 44%; animation-delay: 1.7s;"></span>
+            <span class="blood-drop" style="left: 63%; animation-delay: 5.1s;"></span>
+            <span class="blood-drop" style="left: 78%; animation-delay: 2.3s;"></span>
+            <span class="blood-drop" style="left: 91%; animation-delay: 4.0s;"></span>
+        </div>
+        <div class="container mx-auto px-4">
+            <h2 class="text-6xl font-meme text-center mb-20">THE <span class="text-accent">PATH OF CONVICTION</span>
+            </h2>
+            <div class="flex flex-col gap-12 max-w-5xl mx-auto">
+                <div
+                    class="glass rounded-[3rem] border-l-8 border-primary hover:shadow-[0_0_40px_rgba(249,115,22,0.3)] transition-shadow duration-300 group">
+                    <div
+                        class="flex flex-col md:flex-row gap-8 items-center p-10 transform transition-transform duration-300 hover:-translate-y-2">
+                        <div
+                            class="text-7xl group-hover:scale-125 group-hover:rotate-12 transition-transform duration-300">
+                            📟</div>
+                        <div>
+                            <h3 class="text-3xl font-meme mb-2 text-primary">PHASE 1: THE QUIET ENTRY</h3>
+                            <p
+                                class="text-lg text-white/80 italic group-hover:text-white transition-colors duration-300">
+                                Sometimes the loudest gems start from the quietest entries. Spotting conviction early, building the narrative foundation.</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="glass rounded-[3rem] border-l-8 border-accent ml-0 md:ml-12 hover:shadow-[0_0_40px_rgba(220,38,38,0.3)] transition-shadow duration-300 group">
+                    <div
+                        class="flex flex-col md:flex-row gap-8 items-center p-10 transform transition-transform duration-300 hover:-translate-y-2">
+                        <div
+                            class="text-7xl group-hover:scale-125 group-hover:rotate-12 transition-transform duration-300">
+                            💨</div>
+                        <div>
+                            <h3 class="text-3xl font-meme mb-2 text-accent">PHASE 2: CHAOS & CALM</h3>
+                            <p
+                                class="text-lg text-white/80 italic group-hover:text-white transition-colors duration-300">
+                                Gathering active believers. Learning to live fully and honestly in the trenches without carrying the burden of FUD.</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="glass rounded-[3rem] border-l-8 border-primary ml-0 md:ml-24 hover:shadow-[0_0_40px_rgba(249,115,22,0.3)] transition-shadow duration-300 group">
+                    <div
+                        class="flex flex-col md:flex-row gap-8 items-center p-10 transform transition-transform duration-300 hover:-translate-y-2">
+                        <div
+                            class="text-7xl group-hover:scale-125 group-hover:rotate-12 transition-transform duration-300">
+                            🌌</div>
+                        <div>
+                            <h3 class="text-3xl font-meme mb-2 text-primary">PHASE 3: LOUD GEMS</h3>
+                            <p
+                                class="text-lg text-white/80 italic group-hover:text-white transition-colors duration-300">
+                                When the crowd catches on. The reward for early conviction is realized as $JUSTLIVE ascends and rules the charts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SOCIAL PROOF SATIRE -->
+    <section class="py-24 bg-dark text-white border-t border-b border-white/5">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-meme text-center mb-12 uppercase">LIVING RULES</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div
+                    class="bg-black p-8 rounded-2xl border-4 border-primary rotate-1 hover:-translate-y-3 hover:rotate-0 hover:shadow-[10px_10px_0px_0px_var(--primary)] transition-all duration-300 group">
+                    <h4 class="text-xl font-black mb-4 uppercase group-hover:text-primary transition-colors">BE PRESENT</h4>
+                    <p class="text-sm font-bold opacity-60 md:opacity-100 md:text-gray-300">Stop carrying every thought like it's a burden. Stop ignoring the present moment. Just live.</p>
+                </div>
+                <div
+                    class="bg-black p-8 rounded-2xl border-4 border-accent -rotate-1 hover:-translate-y-3 hover:rotate-0 hover:shadow-[10px_10px_0px_0px_var(--accent)] transition-all duration-300 group">
+                    <h4 class="text-xl font-black mb-4 uppercase group-hover:text-primary transition-colors">
+                        QUIET ENTRIES</h4>
+                    <p class="text-sm font-bold opacity-60 md:opacity-100 md:text-gray-300">The loudest gems start from the quietest entries. Spot the conviction early before the crowd catches on.</p>
+                </div>
+                <div
+                    class="bg-black p-8 rounded-2xl border-4 border-primary rotate-2 hover:-translate-y-3 hover:rotate-0 hover:shadow-[10px_10px_0px_0px_var(--primary)] transition-all duration-300 group">
+                    <h4 class="text-xl font-black mb-4 uppercase group-hover:text-primary transition-colors">ACTIVE BELIEF
+                    </h4>
+                    <p class="text-sm font-bold opacity-60 md:opacity-100 md:text-gray-300">Strong narrative, active believers, and serious potential. We build together, honest and untamed.</p>
+                </div>
+            </div>
+            <p class="text-center mt-10 text-xs font-bold opacity-50 uppercase tracking-widest">ACTIVE BELIEF & HIGH CONVICTION PLAY</p>
+        </div>
+    </section>
+
+    <section id="buy" class="py-24 bg-dark relative overflow-hidden">
+        <!-- Dripping Blood Divider -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0] z-20 pointer-events-none">
+            <svg class="relative block w-full h-[25px] md:h-[40px] blood-flow-anim" viewBox="0 0 1200 120" preserveAspectRatio="none" style="fill: var(--accent);">
+                <path d="M0,0 L1200,0 L1200,30 C1170,35 1160,15 1140,20 C1120,25 1110,90 1095,95 C1080,100 1070,45 1050,40 C1030,35 1020,70 1005,75 C990,80 980,25 960,30 C930,35 920,110 905,115 C890,120 880,40 860,35 C840,30 830,75 815,80 C800,85 790,20 770,25 C740,30 730,95 715,100 C700,105 690,35 670,30 C650,25 640,65 625,70 C610,75 600,15 580,20 C550,25 540,105 525,110 C510,115 500,45 480,40 C460,35 450,75 435,80 C420,85 410,25 390,30 C360,35 350,90 335,95 C320,100 310,40 290,35 C270,30 260,60 245,65 C230,70 220,10 200,15 C170,20 160,85 145,90 C130,95 120,35 100,30 C80,25 70,55 55,60 C40,65 30,5 0,10 Z"></path>
+            </svg>
+            <span class="blood-drop" style="left: 12%; animation-delay: 0.5s;"></span>
+            <span class="blood-drop" style="left: 28%; animation-delay: 3.2s;"></span>
+            <span class="blood-drop" style="left: 44%; animation-delay: 1.7s;"></span>
+            <span class="blood-drop" style="left: 63%; animation-delay: 5.1s;"></span>
+            <span class="blood-drop" style="left: 78%; animation-delay: 2.3s;"></span>
+            <span class="blood-drop" style="left: 91%; animation-delay: 4.0s;"></span>
+        </div>
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-5xl font-meme text-center mb-16 underline decoration-accent">GET $JUSTLIVE</h2>
+            <div class="space-y-6">
+                <!-- Contract Address Box -->
+                <div
+                    class="glass flex flex-col items-center justify-center border-primary p-8 rounded-3xl mb-8 group hover:shadow-[0_0_30px_rgba(249,115,22,0.3)] transition-shadow">
+                    <h4 class="text-2xl font-meme mb-3 text-primary">CONTRACT ADDRESS</h4>
+                    <pre class="bg-black/50 p-4 rounded-xl text-primary font-bold break-all whitespace-pre-wrap text-center select-all cursor-pointer hover:bg-primary hover:text-black transition-colors"
+                        onclick="navigator.clipboard.writeText('6QfYnTCeVvFjM6hkeivEsxhyTYmg4a8YLsEnTiRHpump'); alert('Contract Address Copied!');">6QfYnTCeVvFjM6hkeivEsxhyTYmg4a8YLsEnTiRHpump</pre>
+                    <p class="text-xs opacity-50 mt-3">(Click to copy the CA)</p>
+                </div>
+
+                <div
+                    class="glass flex gap-6 items-start group hover:bg-white/5 hover:border-primary hover:shadow-[0_0_30px_rgba(249,115,22,0.2)] border border-white/5 transition-colors transition-shadow duration-300 p-8 rounded-3xl">
+                    <div
+                        class="bg-primary text-white w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center font-meme text-2xl group-hover:rotate-6 group-hover:scale-110 shadow-lg transition-transform duration-300">
+                        1</div>
+                    <div>
+                        <h4 class="text-2xl font-meme mb-2 group-hover:text-primary transition-colors duration-300">
+                            LOAD WALLET</h4>
+                        <p class="text-white/70 group-hover:text-white transition-colors duration-300">Get some SOL into your Phantom or Solflare wallet. The trenches require fuel.</p>
+                    </div>
+                </div>
+                <div
+                    class="glass flex gap-6 items-start group hover:bg-white/5 hover:border-accent hover:shadow-[0_0_30px_rgba(220,38,38,0.2)] border border-white/5 transition-colors transition-shadow duration-300 p-8 rounded-3xl">
+                    <div
+                        class="bg-accent text-white w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center font-meme text-2xl group-hover:-rotate-6 group-hover:scale-110 shadow-lg transition-transform duration-300">
+                        2</div>
+                    <div>
+                        <h4 class="text-2xl font-meme mb-2 group-hover:text-accent transition-colors duration-300">
+                            FIND $JUSTLIVE</h4>
+                        <p class="text-white/70 group-hover:text-white transition-colors duration-300">Head to Jupiter, Raydium, or Pump.fun and paste our CA into the search bar.</p>
+                    </div>
+                </div>
+                <div
+                    class="glass flex gap-6 items-start group hover:bg-white/5 hover:border-primary hover:shadow-[0_0_30px_rgba(249,115,22,0.2)] border border-white/5 transition-colors transition-shadow duration-300 p-8 rounded-3xl">
+                    <div
+                        class="bg-primary text-white w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center font-meme text-2xl group-hover:rotate-12 group-hover:scale-110 shadow-lg transition-transform duration-300">
+                        3</div>
+                    <div>
+                        <h4 class="text-2xl font-meme mb-2 group-hover:text-primary transition-colors duration-300">
+                            JUST LIVE</h4>
+                        <p class="text-white/70 group-hover:text-white transition-colors duration-300">Swap your SOL for $JUSTLIVE and join the degen ranks. Relax and enjoy the ride.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="py-24 bg-dark">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-4xl font-meme text-center mb-12 uppercase">MANIFESTO Q&A</h2>
+            <div class="space-y-4">
+                <details
+                    class="group glass rounded-[2rem] p-8 cursor-pointer open:bg-white/5 open:text-white border border-white/5 open:border-primary/30 transition-all duration-300 transition-colors duration-300">
+                    <summary class="font-meme text-xl flex justify-between items-center list-none">
+                        WHAT IS $JUSTLIVE?
+                        <span class="text-primary group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-4 font-bold opacity-80"
+                        data-typewriter="JUSTLIVE is a movement and a token built on the ultimate trench philosophy: stop carrying every thought like it’s a burden. It's a high-conviction gem for active believers who know the loudest gems start from quiet entries.">
+                    </div>
+                </details>
+                <details
+                    class="group glass rounded-[2rem] p-8 cursor-pointer open:bg-white/5 open:text-white border border-white/5 open:border-primary/30 transition-all duration-300 transition-colors duration-300">
+                    <summary class="font-meme text-xl flex justify-between items-center list-none">
+                        WHY THE JOKER & CALVIN VIBE?
+                        <span class="text-primary group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-4 font-bold opacity-80"
+                        data-typewriter="Why so serious? Calvin is stressed, Hobbes is chill. The market is full of stressed Calvins overthinking everything. We want you to be Hobbes: relax, enjoy the chaos, and live in the moment.">
+                    </div>
+                </details>
+                <details
+                    class="group glass rounded-[2rem] p-8 cursor-pointer open:bg-white/5 open:text-white border border-white/5 open:border-primary/30 transition-all duration-300 transition-colors duration-300">
+                    <summary class="font-meme text-xl flex justify-between items-center list-none">
+                        HOW DO I SPOT CONVICTION?
+                        <span class="text-accent group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-4 font-bold opacity-80"
+                        data-typewriter="Conviction is spotted early. It's built on active believers, a strong narrative, and serious potential. If you see the vision before the crowd catches on, you're exactly where you need to be.">
+                    </div>
+                </details>
+                <details
+                    class="group glass rounded-[2rem] p-8 cursor-pointer open:bg-white/5 open:text-white border border-white/5 open:border-primary/30 transition-all duration-300 transition-colors duration-300">
+                    <summary class="font-meme text-xl flex justify-between items-center list-none">
+                        WHERE TO JOIN?
+                        <span class="text-accent group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-4 font-bold opacity-80"
+                        data-typewriter="Join our Telegram community and follow our X/Twitter. Connect with other active believers who are ready to live fully and honestly in the chaos.">
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. FINAL CTA STRIP -->
+    <section class="py-20 bg-black overflow-hidden relative border-t border-b border-primary/20">
+        <!-- Dripping Blood Divider -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0] z-20 pointer-events-none">
+            <svg class="relative block w-full h-[25px] md:h-[40px] blood-flow-anim" viewBox="0 0 1200 120" preserveAspectRatio="none" style="fill: var(--accent);">
+                <path d="M0,0 L1200,0 L1200,30 C1170,35 1160,15 1140,20 C1120,25 1110,90 1095,95 C1080,100 1070,45 1050,40 C1030,35 1020,70 1005,75 C990,80 980,25 960,30 C930,35 920,110 905,115 C890,120 880,40 860,35 C840,30 830,75 815,80 C800,85 790,20 770,25 C740,30 730,95 715,100 C700,105 690,35 670,30 C650,25 640,65 625,70 C610,75 600,15 580,20 C550,25 540,105 525,110 C510,115 500,45 480,40 C460,35 450,75 435,80 C420,85 410,25 390,30 C360,35 350,90 335,95 C320,100 310,40 290,35 C270,30 260,60 245,65 C230,70 220,10 200,15 C170,20 160,85 145,90 C130,95 120,35 100,30 C80,25 70,55 55,60 C40,65 30,5 0,10 Z"></path>
+            </svg>
+            <span class="blood-drop" style="left: 12%; animation-delay: 0.5s;"></span>
+            <span class="blood-drop" style="left: 28%; animation-delay: 3.2s;"></span>
+            <span class="blood-drop" style="left: 44%; animation-delay: 1.7s;"></span>
+            <span class="blood-drop" style="left: 63%; animation-delay: 5.1s;"></span>
+            <span class="blood-drop" style="left: 78%; animation-delay: 2.3s;"></span>
+            <span class="blood-drop" style="left: 91%; animation-delay: 4.0s;"></span>
+        </div>
+        <div class="absolute inset-0 opacity-10 animate-pulse bg-meme-gradient"></div>
+
+        <!-- Left Blood Stain -->
+        <div class="absolute left-0 top-0 bottom-0 w-[15%] md:w-[25%] overflow-hidden pointer-events-none z-0">
+            <svg class="w-full h-full" viewBox="0 0 300 600" preserveAspectRatio="none" style="fill: var(--accent); opacity: 0.85; filter: drop-shadow(0 0 10px rgba(220,38,38,0.3));">
+                <path d="M0,0 L180,0 C170,40 130,50 120,90 C110,130 190,140 180,190 C170,240 110,250 100,300 C90,350 160,380 140,430 C120,480 60,490 50,540 C40,590 80,600 0,600 Z"></path>
+                <circle cx="210" cy="120" r="8"></circle>
+                <circle cx="230" cy="280" r="5"></circle>
+                <circle cx="180" cy="340" r="12"></circle>
+                <circle cx="190" cy="480" r="7"></circle>
+            </svg>
+        </div>
+
+        <!-- Right Blood Stain -->
+        <div class="absolute right-0 top-0 bottom-0 w-[15%] md:w-[25%] overflow-hidden pointer-events-none z-0">
+            <svg class="w-full h-full transform scale-x-[-1]" viewBox="0 0 300 600" preserveAspectRatio="none" style="fill: var(--accent); opacity: 0.85; filter: drop-shadow(0 0 10px rgba(220,38,38,0.3));">
+                <path d="M0,0 L160,0 C150,50 110,60 100,110 C90,160 180,180 170,230 C160,280 100,300 90,350 C80,400 150,420 130,470 C110,520 50,530 40,580 C30,630 70,600 0,600 Z"></path>
+                <circle cx="190" cy="90" r="6"></circle>
+                <circle cx="220" cy="210" r="10"></circle>
+                <circle cx="170" cy="380" r="4"></circle>
+                <circle cx="200" cy="500" r="8"></circle>
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h2 class="text-5xl md:text-9xl font-meme mb-10 italic">WHY SO SERIOUS? JUST LIVE.</h2>
+            <a href="https://pump.fun/coin/6QfYnTCeVvFjM6hkeivEsxhyTYmg4a8YLsEnTiRHpump" target="_blank">
+                <button
+                    class="bg-white text-black px-16 py-8 rounded-[2rem] font-meme text-3xl hover:bg-primary hover:text-white hover:scale-110 transition-all shadow-[0_0_50px_rgba(249,115,22,0.4)]">
+                    BUY $JUSTLIVE
+                </button>
+            </a>
+        </div>
+    </section>
+
+    <!-- 11. FOOTER -->
+    <footer class="pt-24 pb-12 bg-dark border-t border-white/10 relative overflow-hidden">
+        <!-- Dripping Blood Divider -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0] z-20 pointer-events-none">
+            <svg class="relative block w-full h-[25px] md:h-[40px] blood-flow-anim" viewBox="0 0 1200 120" preserveAspectRatio="none" style="fill: var(--accent);">
+                <path d="M0,0 L1200,0 L1200,30 C1170,35 1160,15 1140,20 C1120,25 1110,90 1095,95 C1080,100 1070,45 1050,40 C1030,35 1020,70 1005,75 C990,80 980,25 960,30 C930,35 920,110 905,115 C890,120 880,40 860,35 C840,30 830,75 815,80 C800,85 790,20 770,25 C740,30 730,95 715,100 C700,105 690,35 670,30 C650,25 640,65 625,70 C610,75 600,15 580,20 C550,25 540,105 525,110 C510,115 500,45 480,40 C460,35 450,75 435,80 C420,85 410,25 390,30 C360,35 350,90 335,95 C320,100 310,40 290,35 C270,30 260,60 245,65 C230,70 220,10 200,15 C170,20 160,85 145,90 C130,95 120,35 100,30 C80,25 70,55 55,60 C40,65 30,5 0,10 Z"></path>
+            </svg>
+            <span class="blood-drop" style="left: 12%; animation-delay: 0.5s;"></span>
+            <span class="blood-drop" style="left: 28%; animation-delay: 3.2s;"></span>
+            <span class="blood-drop" style="left: 44%; animation-delay: 1.7s;"></span>
+            <span class="blood-drop" style="left: 63%; animation-delay: 5.1s;"></span>
+            <span class="blood-drop" style="left: 78%; animation-delay: 2.3s;"></span>
+            <span class="blood-drop" style="left: 91%; animation-delay: 4.0s;"></span>
+        </div>
+        <div
+            class="absolute -top-1/3 -left-1/3 w-[800px] h-[800px] bg-primary/05 rounded-full blur-[120px] pointer-events-none">
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div
+                class="grid md:grid-cols-4 gap-12 text-center md:text-left items-center md:items-start border-b border-white/10 pb-12 mb-12">
+
+                <div class="md:col-span-1 flex flex-col items-center md:items-start">
+                    <img src="images/just.jpg" alt="JUSTLIVE Footer Logo"
+                        class="w-24 h-24 rounded-full border border-primary/50 shadow-[0_0_25px_rgba(249,115,22,0.4)] mb-6 pulse-glow">
+                    <div
+                        class="text-4xl font-meme bg-clip-text text-transparent bg-gradient-to-r from-primary to-[#D946EF] mb-2">
+                        $JUSTLIVE</div>
+                    <p class="text-sm opacity-50 font-bold uppercase tracking-widest italic">WHY SO SERIOUS?
+                    </p>
+                </div>
+
+                <div class="md:col-span-1">
+                    <h5
+                        class="font-meme text-lg text-primary mb-6 underline underline-offset-8 decoration-primary/50">
+                        NAVIGATION</h5>
+                    <ul class="space-y-4 font-bold text-sm tracking-widest uppercase opacity-70">
+                        <li><a href="#about" class="hover:text-primary transition-colors">Philosophy</a></li>
+                        <li><a href="#chart" class="hover:text-primary transition-colors">Ticker</a></li>
+                        <li><a href="#mechanics" class="hover:text-primary transition-colors">Manifesto</a></li>
+                        <li><a href="#roadmap" class="hover:text-primary transition-colors">The Path</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-1">
+                    <h5
+                        class="font-meme text-lg text-primary mb-6 underline underline-offset-8 decoration-primary/50">
+                        COMMS</h5>
+                    <div class="flex justify-center md:justify-start gap-6">
+                        <a href="https://t.me/WhySoSerious_JustLive" target="_blank"
+                            class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all transform hover:scale-110 shadow-lg">
+                            <span class="text-xl">✈️</span>
+                        </a>
+                        <a href="https://twitter.com/i/communities/2033253245242462277" target="_blank"
+                            class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all transform hover:scale-110 shadow-lg">
+                            <span class="text-xl">𝕏</span>
+                        </a>
+                        <a href="https://dexscreener.com/solana/6QfYnTCeVvFjM6hkeivEsxhyTYmg4a8YLsEnTiRHpump"
+                            target="_blank"
+                            class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all transform hover:scale-110 shadow-lg">
+                            <span class="text-xl">📈</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-1">
+                    <h5
+                        class="font-meme text-lg text-primary mb-6 underline underline-offset-8 decoration-primary/50">
+                        DISCLAIMER</h5>
+                    <p class="text-xs opacity-40 leading-relaxed uppercase border-l-2 border-primary pl-4">
+                        $JUSTLIVE is a narrative-driven project celebrating the philosophy of living in the moment. High conviction, serious potential, and absolute freedom. Not financial advice.
+                    </p>
+                </div>
+            </div>
+
+            <div
+                class="flex flex-col md:flex-row justify-between items-center text-[10px] opacity-30 tracking-[0.5em] uppercase px-4 font-bold">
+                <p>2026 $JUSTLIVE OPERATING PRINCIPLES</p>
+                <p>STATUS: JUST LIVING ☁️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="closeLightbox()" class="cursor-zoom-out backdrop-blur-md">
+        <div id="lightbox-content"
+            class="max-w-[90vw] max-h-[90vh] rounded-[2rem] overflow-hidden shadow-[0_0_100px_rgba(249,115,22,0.4)] border border-white/20 transform scale-90 transition-transform duration-300">
+            <img id="lightbox-img" src="" alt="Enlarged Archive" class="w-full h-full object-contain">
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Preloader Logic
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            const preloaderText = document.getElementById('preloader-text');
+
+            // Animate text first
+            gsap.to(preloaderText, {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: "power4.out"
+            });
+
+            // Fade out preloader
+            setTimeout(() => {
+                preloader.classList.add('opacity-0', 'pointer-events-none');
+                // Body reveal
+                gsap.from("nav", { y: -100, opacity: 0, duration: 1, ease: "power4.out" });
+                gsap.from("section", { opacity: 0, y: 50, duration: 1, stagger: 0.2, ease: "power4.out" });
+            }, 2000);
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menuClose = document.getElementById('mobile-menu-close');
+        const menu = document.getElementById('mobile-menu');
+        const menuLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMenu(show) {
+            if (show) {
+                menu.classList.remove('hidden');
+                setTimeout(() => {
+                    menu.classList.add('flex');
+                    menu.classList.remove('opacity-0');
+                    menu.classList.add('opacity-100');
+                }, 10);
+            } else {
+                menu.classList.remove('opacity-100');
+                menu.classList.add('opacity-0');
+                setTimeout(() => {
+                    menu.classList.add('hidden');
+                    menu.classList.remove('flex');
+                }, 500);
+            }
+        }
+
+        menuBtn.addEventListener('click', () => toggleMenu(true));
+        menuClose.addEventListener('click', () => toggleMenu(false));
+        menuLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+
+        // Swiper Initialization
+        const swiper = new Swiper('.showcase-swiper', {
+            slidesPerView: 'auto',
+            centeredSlides: true,
+            spaceBetween: 30,
+            loop: true,
+            pagination: {
+                el: '.showcase-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.showcase-next',
+                prevEl: '.showcase-prev',
+            },
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+        });
+
+        // Typewriter Effect for FAQ
+        const typewriters = document.querySelectorAll('[data-typewriter]');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const text = entry.target.getAttribute('data-typewriter');
+                    entry.target.innerHTML = '';
+                    let i = 0;
+                    const interval = setInterval(() => {
+                        if (i < text.length) {
+                            entry.target.innerHTML += text.charAt(i);
+                            i++;
+                        } else {
+                            clearInterval(interval);
+                        }
+                    }, 20);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        typewriters.forEach(t => observer.observe(t));
+
+        // Lightbox Logic
+        function openLightbox(src) {
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lb.style.display = 'flex';
+            setTimeout(() => lb.classList.add('opacity-100'), 10);
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById('lightbox');
+            lb.style.display = 'none';
+        }
+
+        // Fetch Live Stats from DexScreener
+        async function fetchStats() {
+            try {
+                const response = await fetch('https://api.dexscreener.com/latest/dex/tokens/6QfYnTCeVvFjM6hkeivEsxhyTYmg4a8YLsEnTiRHpump');
+                const data = await response.json();
+                if (data.pairs && data.pairs.length > 0) {
+                    const pair = data.pairs[0];
+                    
+                    const formatNumber = (num) => {
+                        if (num >= 1000000) return '$' + (num / 1000000).toFixed(2) + 'M';
+                        if (num >= 1000) return '$' + (num / 1000).toFixed(1) + 'K';
+                        return '$' + Math.floor(num).toLocaleString();
+                    };
+
+                    const mcap = pair.marketCap || pair.fdv || 0;
+                    document.getElementById('stat-mcap').innerText = formatNumber(mcap);
+                    
+                    const price = parseFloat(pair.priceUsd);
+                    document.getElementById('stat-price').innerText = price < 0.0001 ? '$' + price.toFixed(10) : '$' + price.toFixed(4);
+                    
+                    const liq = pair.liquidity ? pair.liquidity.usd : 0;
+                    document.getElementById('stat-liquidity').innerText = liq > 0 ? formatNumber(liq) : 'BONDING';
+                    
+                    const vol = pair.volume ? pair.volume.h24 : 0;
+                    document.getElementById('stat-volume').innerText = formatNumber(vol);
+                }
+            } catch (error) {
+                console.error('Error fetching stats:', error);
+            }
+        }
+        
+        setInterval(fetchStats, 30000);
+        fetchStats();
+
+    </script>
+</body>
+
+</html>
